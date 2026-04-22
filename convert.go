@@ -7,7 +7,6 @@ type Converter interface {
 }
 
 type CelsiusToFahrenheit struct {
-	name string
 	Temp float64
 }
 
@@ -16,7 +15,6 @@ func (c CelsiusToFahrenheit) Convert() float64 {
 }
 
 type FahrenheitToCelsius struct {
-	name string
 	Temp float64
 }
 
@@ -25,7 +23,6 @@ func (f FahrenheitToCelsius) Convert() float64 {
 }
 
 type MilesToKilometers struct {
-	name     string
 	Distance float64
 }
 
@@ -34,7 +31,6 @@ func (m MilesToKilometers) Convert() float64 {
 }
 
 type KilometersToMiles struct {
-	name     string
 	Distance float64
 }
 
@@ -43,7 +39,6 @@ func (k KilometersToMiles) Convert() float64 {
 }
 
 type PoundsToKilograms struct {
-	name   string
 	Weight float64
 }
 
@@ -52,7 +47,6 @@ func (p PoundsToKilograms) Convert() float64 {
 }
 
 type KilogramsToPounds struct {
-	name   string
 	Weight float64
 }
 

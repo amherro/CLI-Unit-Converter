@@ -4,19 +4,23 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 )
 
 func inputReader() string {
 	reader := bufio.NewReader(os.Stdin)
 	input, _ := reader.ReadString('\n')
-	return strings.ToLower(input)
+	input = strings.TrimSpace(input)
+	input = strings.ToLower(input)
+
+	return input
 }
 
 func categorySelect() string {
 	category := inputReader()
 
-	if (category != "temperature\n") && (category != "distance\n") && (category != "weight\n") {
+	if (category != "temperature") && (category != "distance") && (category != "weight") {
 		fmt.Println("Please select a valid option")
 		category = categorySelect()
 	} else {
@@ -50,13 +54,13 @@ func selectWeightUnits() string {
 
 func unitSelect(category string) string {
 	switch category {
-	case "temperature\n":
+	case "temperature":
 		unit := selectTempUnits()
 		return unit
-	case "distance\n":
+	case "distance":
 		unit := selectDistanceUnits()
 		return unit
-	case "weight\n":
+	case "weight":
 		unit := selectWeightUnits()
 		return unit
 	default:
@@ -64,16 +68,92 @@ func unitSelect(category string) string {
 	}
 }
 
-// func convertUnits(unit string) (float64, error) {
-// 	switch unit {
-// 	case "celsius":
-// 		pounds := CelsiusToFahrenheit{}
-// 		return pounds.Convert(), nil
-// 	default:
-// 		// ******* Want to return the value and error. Error will be nil if conversion is successful but will be thrown if not. Will probably have to update the structs/methods to return an error *******
-// 		return 0, error
-// 	}
-// }
+func getNumberToConvert() (float64, error) {
+	input := inputReader()
+
+	inputFloat, err := strconv.ParseFloat(input, 64)
+
+	return inputFloat, err
+}
+
+func convertUnit(unit string) (float64, string) {
+	switch unit {
+	case "celsius":
+		fmt.Println("Please input a temperature in Celsius: ")
+		result, err := getNumberToConvert()
+
+		if err != nil {
+			fmt.Println("Please input a valid number: ")
+			return convertUnit(unit)
+		}
+
+		temp := CelsiusToFahrenheit{result}
+		return temp.Convert(), "degrees Fahrenheit"
+
+	case "fahrenheit":
+		fmt.Println("Please input a temperature in Fahrenheit: ")
+		result, err := getNumberToConvert()
+
+		if err != nil {
+			fmt.Println("Please input a valid number: ")
+			return convertUnit(unit)
+		}
+
+		temp := FahrenheitToCelsius{result}
+		return temp.Convert(), "degrees Celsius"
+
+	case "miles":
+		fmt.Println("Please input a distance in miles: ")
+		result, err := getNumberToConvert()
+
+		if err != nil {
+			fmt.Println("Please input a valid number: ")
+			return convertUnit(unit)
+		}
+
+		dist := MilesToKilometers{result}
+		return dist.Convert(), "kilometers"
+
+	case "kilometers":
+		fmt.Println("Please input a distance in kilometers: ")
+		result, err := getNumberToConvert()
+		if err != nil {
+			fmt.Println("Please input a valid number: ")
+			return convertUnit(unit)
+		}
+
+		dist := KilometersToMiles{result}
+		return dist.Convert(), "miles"
+	case "pounds":
+		fmt.Println("Please input a weight in pounds: ")
+		result, err := getNumberToConvert()
+
+		if err != nil {
+			fmt.Println("Please input a valid number: ")
+			return convertUnit(unit)
+		}
+
+		weight := PoundsToKilograms{result}
+		return weight.Convert(), "kilograms"
+
+	case "kilograms":
+		fmt.Println("Please input a weight in pounds: ")
+		result, err := getNumberToConvert()
+
+		if err != nil {
+			fmt.Println("Please input a valid number: ")
+			return convertUnit(unit)
+		}
+
+		weight := KilogramsToPounds{result}
+		return weight.Convert(), "lbs"
+
+	default:
+		// ******* Want to return the value and error. Error will be nil if conversion is successful but will be thrown if not. Will probably have to update the structs/methods to return an error *******
+		// fmt.Println("Please input a valid number.")
+		return 0, "There was an error"
+	}
+}
 
 func main() {
 	fmt.Println("Welcome to the CLI Unit Converter")
@@ -84,7 +164,7 @@ func main() {
 	// Select a unit
 	unit := unitSelect(category)
 
-	fmt.Println(unit)
 	// Run conversion
-	// convertUnits(unit)
+	result, convertedUnit := convertUnit(unit)
+	fmt.Println(result, convertedUnit)
 }
