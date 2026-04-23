@@ -30,7 +30,7 @@ func categorySelect() string {
 }
 
 func selectTempUnits() string {
-	fmt.Println("Which units would you like to convert?")
+	fmt.Println("\nWhich units would you like to convert?")
 	fmt.Print(" 1.) Celsius to Fahrenheit\n 2.) Fahrenheit to Celsius\n")
 
 	unit := inputReader()
@@ -38,14 +38,14 @@ func selectTempUnits() string {
 }
 
 func selectDistanceUnits() string {
-	fmt.Println("Which units would you like to convert?")
+	fmt.Println("\nWhich units would you like to convert?")
 	fmt.Print(" 1.) Miles to Kilometers\n 2.) Kilometers to Miles\n")
 
 	unit := inputReader()
 	return unit
 }
 func selectWeightUnits() string {
-	fmt.Println("Which units would you like to convert?")
+	fmt.Println("\nWhich units would you like to convert?")
 	fmt.Print(" 1.) Pounds to Kilograms\n 2.) Kilograms to Pounds\n")
 
 	unit := inputReader()
@@ -79,11 +79,11 @@ func getNumberToConvert() (float64, error) {
 func convertUnit(unit string) (float64, string) {
 	switch unit {
 	case "celsius":
-		fmt.Println("Please input a temperature in Celsius: ")
+		fmt.Println("\nPlease input a temperature in Celsius: ")
 		result, err := getNumberToConvert()
 
 		if err != nil {
-			fmt.Println("Please input a valid number: ")
+			fmt.Println("\nPlease input a valid number: ")
 			return convertUnit(unit)
 		}
 
@@ -95,7 +95,7 @@ func convertUnit(unit string) (float64, string) {
 		result, err := getNumberToConvert()
 
 		if err != nil {
-			fmt.Println("Please input a valid number: ")
+			fmt.Println("\nPlease input a valid number: ")
 			return convertUnit(unit)
 		}
 
@@ -103,11 +103,11 @@ func convertUnit(unit string) (float64, string) {
 		return temp.Convert(), "degrees Celsius"
 
 	case "miles":
-		fmt.Println("Please input a distance in miles: ")
+		fmt.Println("\nPlease input a distance in miles: ")
 		result, err := getNumberToConvert()
 
 		if err != nil {
-			fmt.Println("Please input a valid number: ")
+			fmt.Println("\nPlease input a valid number: ")
 			return convertUnit(unit)
 		}
 
@@ -115,7 +115,7 @@ func convertUnit(unit string) (float64, string) {
 		return dist.Convert(), "kilometers"
 
 	case "kilometers":
-		fmt.Println("Please input a distance in kilometers: ")
+		fmt.Println("\nPlease input a distance in kilometers: ")
 		result, err := getNumberToConvert()
 		if err != nil {
 			fmt.Println("Please input a valid number: ")
@@ -125,7 +125,7 @@ func convertUnit(unit string) (float64, string) {
 		dist := KilometersToMiles{result}
 		return dist.Convert(), "miles"
 	case "pounds":
-		fmt.Println("Please input a weight in pounds: ")
+		fmt.Println("\nPlease input a weight in pounds: ")
 		result, err := getNumberToConvert()
 
 		if err != nil {
@@ -137,11 +137,11 @@ func convertUnit(unit string) (float64, string) {
 		return weight.Convert(), "kilograms"
 
 	case "kilograms":
-		fmt.Println("Please input a weight in pounds: ")
+		fmt.Println("\nPlease input a weight in pounds: ")
 		result, err := getNumberToConvert()
 
 		if err != nil {
-			fmt.Println("Please input a valid number: ")
+			fmt.Println("\nPlease input a valid number: ")
 			return convertUnit(unit)
 		}
 
@@ -158,7 +158,7 @@ func convertUnit(unit string) (float64, string) {
 func main() {
 	fmt.Println("Welcome to the CLI Unit Converter")
 	fmt.Println("Please select a conversion category: ")
-	fmt.Print(" 1.) Temperature\n 2.) Distance\n 3.) Weight\n")
+	fmt.Print("\n 1.) Temperature\n 2.) Distance\n 3.) Weight\n")
 	// Select a category
 	category := categorySelect()
 	// Select a unit
