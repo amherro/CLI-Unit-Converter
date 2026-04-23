@@ -6,7 +6,73 @@ import (
 	"os"
 	"strconv"
 	"strings"
+
+	tea "github.com/charmbracelet/bubbletea"
 )
+
+type model struct {
+	choices  []string
+	cursor   int
+	selected map[int]struct{}
+}
+
+func initialModel() model {
+	return model{
+		choices:  []string{"1.) Temperature", "2.) Distance", "3.) Weight"},
+		selected: make(map[int]struct{}),
+	}
+}
+
+func (m model) Init() tea.Cmd {
+	return nil
+}
+
+func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	switch msg := msg.(type) {
+	case tea.KeyMsg:
+		switch msg.String() {
+		case "ctrl+c", "q":
+			return m, tea.Quit
+		case "up", "k":
+			if m.cursor > 0 {
+				m.cursor--
+			}
+		case "down", "j":
+			if m.cursor < len(m.choices)-1 {
+				m.cursor++
+			}
+		case "enter", "space":
+			_, ok := m.selected[m.cursor]
+			if ok {
+				delete(m.selected, m.cursor)
+			} else {
+				m.selected[m.cursor] = struct{}{}
+			}
+		}
+	}
+	return m, nil
+}
+
+func (m model) View() string {
+	text1 := "Welcome to the CLI Unit Converter\n"
+	text2 := "Please select a conversion category: \n"
+
+	for i, choice := range m.choices {
+		cursor := " "
+		if m.cursor == i {
+			cursor = ">"
+		}
+
+		checked := ""
+		if _, ok := m.selected[i]; ok {
+			checked = "x"
+		}
+
+		text2 += fmt.Sprintf("%s [%s] %s\n", cursor, checked, choice)
+	}
+	text2 += "\nPress q to quit.\n"
+	return text1 + text2
+}
 
 func inputReader() string {
 	reader := bufio.NewReader(os.Stdin)
@@ -156,15 +222,22 @@ func convertUnit(unit string) (float64, string) {
 }
 
 func main() {
-	fmt.Println("Welcome to the CLI Unit Converter")
-	fmt.Println("Please select a conversion category: ")
-	fmt.Print(" 1.) Temperature\n 2.) Distance\n 3.) Weight\n")
-	// Select a category
-	category := categorySelect()
-	// Select a unit
-	unit := unitSelect(category)
+	p := tea.NewProgram(initialModel())
 
-	// Run conversion
-	result, convertedUnit := convertUnit(unit)
-	fmt.Println(result, convertedUnit)
+	if _, err := p.Run(); err != nil {
+		fmt.Printf("Alas, there's been an error: %v", err)
+		os.Exit(1)
+	}
+
+	// fmt.Println("Welcome to the CLI Unit Converter")
+	// fmt.Println("Please select a conversion category: ")
+	// fmt.Print(" 1.) Temperature\n 2.) Distance\n 3.) Weight\n")
+	// // Select a category
+	// category := categorySelect()
+	// // Select a unit
+	// unit := unitSelect(category)
+
+	// // Run conversion
+	// result, convertedUnit := convertUnit(unit)
+	// fmt.Println(result, convertedUnit)
 }
